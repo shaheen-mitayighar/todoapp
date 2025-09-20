@@ -44,11 +44,11 @@
         </tbody>
     </table>
     <script>
-        // Load tasks from JSON in localStorage and redraw table
+        
         function loadTasks() {
             const tasks = JSON.parse(localStorage.getItem('tasks') || "[]");
             const tbody = document.querySelector('#taskTable tbody');
-            tbody.innerHTML = ""; // clear existing rows
+            tbody.innerHTML = ""; 
 
             tasks.forEach((task, idx) => {
                 const row = document.createElement('tr');
@@ -66,12 +66,12 @@
             });
         }
 
-        // Save tasks to localStorage as JSON
+        
         function saveTasks(tasks) {
             localStorage.setItem('tasks', JSON.stringify(tasks));
         }
 
-        // Add a new task from form fields
+    
         function addTask() {
             const title = document.getElementById('title').value.trim();
             const category = document.getElementById('category').value;
@@ -89,7 +89,7 @@
             loadTasks();
         }
 
-        // Complete/un-complete a task
+        
         function toggleComplete(idx, cb) {
             const tasks = JSON.parse(localStorage.getItem('tasks') || "[]");
             tasks[idx].completed = cb.checked;
@@ -97,8 +97,9 @@
             loadTasks();
         }
 
-        // Initial render
+        
         window.onload = loadTasks;
     </script>
 </body>
 </html>
+
